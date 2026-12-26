@@ -25,7 +25,7 @@ It tracks rETH exchange rate, implied backing, direct burn collateral buffer, de
 - `rp-health-watch node <address>` to inspect any live node operator's legacy minipools, Saturn 1 megapool contract (validators, debt, bond, pending rewards), smoothing pool opt-in, express tickets, and RPL collateral ratio.
 - `rp-health-watch simulate-rpl-drop` (plus an interactive BigInt slider on the dashboard) to stress-test protocol cohorts and individual nodes under RPL/ETH price drops in exact integer basis-point math.
 - `rp-health-watch prom` to print or serve Prometheus 0.0.4 `/metrics` for self-hosted Grafana/Alertmanager stacks.
-- Hourly GitHub Actions automation deploying fresh CC0 snapshots and history datasets to GitHub Pages, verified by 32 passing unit tests.
+- Hourly GitHub Actions automation deploying fresh CC0 snapshots and history datasets to GitHub Pages, verified by 33 passing unit tests.
 
 On initial live Mainnet verification at pinned block `26713280` (`2026-12-26T08:17:47Z`), both RPCs agreed across all 18 resolved contracts and metrics, surfacing `-2787.6636 ETH` net user deficit, `701` queued validators (`236` express, `465` standard), `48140` blocks since queue head moved, `0.00%` direct rETH burn buffer (`13` wei), and `8311588.23 RPL` staked (`3718817.93` megapool vs `4592770.29` legacy).
 
