@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rp-health-watch"
+version = "0.1.0"
+description = "Dual-RPC Ethereum Mainnet Rocket Pool rETH, deposit pool, RPL collateral, megapool & queue monitor."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rp-health-watch = "rp_health_watch.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rp_health_watch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

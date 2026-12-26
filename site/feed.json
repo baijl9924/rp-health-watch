@@ -1,0 +1,455 @@
+{
+  "schema_version": "1.0",
+  "tool": "rp-health-watch",
+  "tool_version": "0.1.0",
+  "license": "MIT (code) / CC0-1.0 (data)",
+  "network": "ethereum-mainnet",
+  "chain_id": 1,
+  "rocket_storage": "0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
+  "block_number": 26713280,
+  "block_timestamp_unix": 1798273067,
+  "as_of_utc": "2026-12-26T08:17:47Z",
+  "collected_at_utc": "2026-12-26T08:18:29Z",
+  "rpc_heads": {
+    "rpc_a": 26713282,
+    "rpc_b": 26713282
+  },
+  "rpc_agreement": "agreed",
+  "rpc_divergence": false,
+  "rpc_divergent_fields": [],
+  "rpc_errors": {},
+  "contracts": {
+    "rocketDepositPool": "0xCE15294273CFb9D9b628F4D61636623decDF4fdC",
+    "rocketTokenRETH": "0xae78736Cd615f374D3085123A210448E74Fc6393",
+    "rocketTokenRPL": "0xD33526068D116cE69F19A9ee46F0bd304F21A51f",
+    "rocketNodeStaking": "0xedFc7DCaE43fF954577a2875a9D805874490eE3E",
+    "rocketNodeManager": "0xcf2d76A7499d3acB5A22ce83c027651e8d76e250",
+    "rocketMinipoolManager": "0xe54B8C641fd96dE5D6747f47C19964c6b824D62C",
+    "rocketMinipoolQueue": "0x9e966733e3E9BFA56aF95f762921859417cF6FaA",
+    "rocketNetworkPrices": "0x25E54Bf48369b8FB25bB79d3a3Ff7F3BA448E382",
+    "rocketNetworkBalances": "0x1D9F14C6Bfd8358b589964baD8665AdD248E9473",
+    "rocketRewardsPool": "0xCba5951fc706Fc783b7C142DaE8576Ebe29c41FD",
+    "rocketSmoothingPool": "0xd4E96eF8eee8678dBFf4d535E033Ed1a4F7605b7",
+    "rocketDAOProtocolSettingsDeposit": "0x227BE8dD01DF8ad9BED0178e4F8cEC2996C5c365",
+    "rocketDAOProtocolSettingsNode": "0xb02B883303e658Ddcd58D3871Dc4Ca0C91f0fc9D",
+    "rocketDAOProtocolSettingsMinipool": "0xaeF94C3650AA13d7A2456477fc374a16b94B9152",
+    "rocketDAOProtocolSettingsMegapool": "0x40628FAAc22383327b9f7bBc86CD1857050A2dCe",
+    "rocketMegapoolManager": "0xf2CCd522Ba5fFEda28fe0389963845D61F342034",
+    "rocketMegapoolFactory": "0xD5bffeaa9f373B9C367132772FAA0b88e3F0E38b",
+    "rocketVault": "0x3bDC69C4E5e13E52A65f5583c23EFB9636b469d6"
+  },
+  "metrics": {
+    "reth": {
+      "exchange_rate_wei": "1178558141180771321",
+      "exchange_rate": "1.178558",
+      "total_supply_wei": "293032832285597666899289",
+      "total_supply": "293032.8322",
+      "implied_eth_backing_wei": "345356230123450699563402",
+      "implied_eth_backing_eth": "345356.2301",
+      "total_collateral_wei": "1",
+      "total_collateral_eth": "0.000000",
+      "contract_collateral_rate_wei": "0",
+      "burn_buffer_bps": 0,
+      "burn_buffer_pct": "0.00",
+      "oracle_total_eth_wei": "345359639860695678825861",
+      "oracle_total_eth": "345359.6398",
+      "oracle_staking_eth_wei": "342677326355529515674884",
+      "oracle_staking_eth": "342677.3263",
+      "oracle_reth_supply_wei": "293035725428605073338652",
+      "oracle_implied_exchange_rate_wei": "1178558141180771321",
+      "oracle_supply_delta_wei": "-2893143007406439363",
+      "oracle_eth_utilization_wei": "992233274547517765",
+      "oracle_eth_utilization_pct": "99.22"
+    },
+    "deposit_pool": {
+      "balance_wei": "16336320333442741935",
+      "balance_eth": "16.3363",
+      "node_balance_wei": "2804000000000000000000",
+      "node_balance_eth": "2804.0000",
+      "user_balance_wei": "-2787663679666557258065",
+      "user_balance_eth": "-2787.6636",
+      "user_deficit_wei": "2787663679666557258065",
+      "user_deficit_eth": "2787.6636",
+      "excess_balance_wei": "0",
+      "excess_balance_eth": "0.0000",
+      "max_deposit_pool_size_wei": "6000000000000000000000000",
+      "max_deposit_pool_size_eth": "6000000.00",
+      "max_deposit_amount_wei": "6022415663679666557258065",
+      "max_deposit_amount_eth": "6022415.66",
+      "utilization_bps": 0,
+      "utilization_pct": "0.00",
+      "user_utilization_bps": 0,
+      "user_utilization_pct": "0.00",
+      "deposit_enabled": true,
+      "assign_deposits_enabled": true,
+      "deposit_fee_wei": "500000000000000",
+      "deposit_fee_pct": "0.0500",
+      "express_queue_rate": 4
+    },
+    "rpl": {
+      "price_eth_wei": "652673675753265",
+      "price_eth": "0.00065267",
+      "total_supply_wei": "23133268219913497438152910",
+      "total_supply": "23133268.21",
+      "total_staked_wei": "8311588235266154941772835",
+      "total_staked": "8311588.23",
+      "megapool_staked_wei": "3718817939457120368598558",
+      "megapool_staked": "3718817.93",
+      "legacy_staked_wei": "4592770295809034573174277",
+      "legacy_staked": "4592770.29",
+      "total_staked_eth_value_wei": "5424754844858754461004",
+      "total_staked_eth_value": "5424.75",
+      "megapool_staked_eth_value_wei": "2427174574002661651055",
+      "legacy_staked_eth_value_wei": "2997580270856092809948",
+      "staked_pct_of_supply_bps": 3592,
+      "staked_pct_of_supply": "35.92",
+      "megapool_share_bps": 4474,
+      "megapool_share_pct": "44.74",
+      "legacy_share_bps": 5525,
+      "legacy_share_pct": "55.25",
+      "protocol_rpl_to_reth_backing_bps": 157,
+      "protocol_rpl_to_reth_backing_pct": "1.57",
+      "legacy_rpl_to_reth_backing_bps": 86,
+      "megapool_rpl_to_reth_backing_bps": 70,
+      "min_legacy_rpl_stake_wei": "150000000000000000",
+      "min_legacy_rpl_stake_bps": 1500,
+      "min_legacy_rpl_stake_pct": "15.00",
+      "max_stake_for_voting_power_wei": "1500000000000000000",
+      "max_stake_for_voting_power_bps": 15000,
+      "max_stake_for_voting_power_pct": "150.00",
+      "unstaking_period_seconds": 2419200,
+      "withdrawal_cooldown_seconds": 0
+    },
+    "queues_and_validators": {
+      "node_count": 4177,
+      "minipool_total_count": 42315,
+      "minipool_active_count": 10832,
+      "minipool_staking_count": 10822,
+      "minipool_active_non_staking_count": 10,
+      "minipool_finalised_count": 31483,
+      "minipool_vacant_count": 0,
+      "megapool_validator_count": 5755,
+      "dp_minipool_queue_length": 0,
+      "dp_express_queue_length": 236,
+      "dp_standard_queue_length": 465,
+      "dp_total_queue_length": 701,
+      "dp_queue_index": 4017,
+      "legacy_queue_length": 0,
+      "legacy_queue_effective_capacity_wei": "0",
+      "queue_top_receiver": "0xC97c835F6d89441BC9B4b59A1560fB099be02cff",
+      "queue_top_assignment_possible": false,
+      "queue_top_head_moved_block": 26665140,
+      "queue_head_age_blocks": 48140,
+      "reduced_bond_wei": "4000000000000000000",
+      "reduced_bond_eth": "4.00",
+      "base_bond_array_eth": [
+        "4.00",
+        "8.00"
+      ],
+      "megapool_dissolve_penalty_wei": "50000000000000000",
+      "megapool_time_before_dissolve_seconds": 31536000
+    },
+    "oracles_and_rewards": {
+      "prices_block": 26712594,
+      "prices_lag_blocks": 686,
+      "balances_block": 26712594,
+      "balances_timestamp": 1798266815,
+      "balances_lag_blocks": 686,
+      "reward_index": 57,
+      "pending_rpl_rewards_wei": "30939169526690412771348",
+      "pending_rpl_rewards": "30939.16",
+      "pending_eth_rewards_wei": "5075952960278668793",
+      "pending_eth_rewards": "5.0759",
+      "smoothing_pool_balance_wei": "5075952960278668793",
+      "smoothing_pool_balance_eth": "5.0759"
+    }
+  },
+  "rpl_drop_simulation": [
+    {
+      "drop_pct": "10.00",
+      "drop_bps": 1000,
+      "shocked_rpl_price_wei": "587406308177938",
+      "shocked_rpl_price_eth": "0.00058740",
+      "shocked_total_staked_eth_wei": "4882279360372874859109",
+      "shocked_total_staked_eth": "4882.27",
+      "shocked_megapool_staked_eth_wei": "2184457116602393626541",
+      "shocked_legacy_staked_eth_wei": "2697822243770481232568",
+      "shocked_rpl_to_reth_backing_bps": 141,
+      "shocked_rpl_to_reth_backing_pct": "1.41",
+      "min_legacy_threshold_pct": "15.00",
+      "cohorts": [
+        {
+          "starting_collateral_pct": 10,
+          "shocked_collateral_bps": 900,
+          "shocked_collateral_pct": "9.00",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 15,
+          "shocked_collateral_bps": 1350,
+          "shocked_collateral_pct": "13.50",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 20,
+          "shocked_collateral_bps": 1800,
+          "shocked_collateral_pct": "18.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "25.00"
+        },
+        {
+          "starting_collateral_pct": 30,
+          "shocked_collateral_bps": 2700,
+          "shocked_collateral_pct": "27.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "50.00"
+        },
+        {
+          "starting_collateral_pct": 50,
+          "shocked_collateral_bps": 4500,
+          "shocked_collateral_pct": "45.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "70.00"
+        },
+        {
+          "starting_collateral_pct": 100,
+          "shocked_collateral_bps": 9000,
+          "shocked_collateral_pct": "90.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "85.00"
+        },
+        {
+          "starting_collateral_pct": 150,
+          "shocked_collateral_bps": 13500,
+          "shocked_collateral_pct": "135.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "90.00"
+        }
+      ]
+    },
+    {
+      "drop_pct": "25.00",
+      "drop_bps": 2500,
+      "shocked_rpl_price_wei": "489505256814948",
+      "shocked_rpl_price_eth": "0.00048950",
+      "shocked_total_staked_eth_wei": "4068566133644059612061",
+      "shocked_total_staked_eth": "4068.56",
+      "shocked_megapool_staked_eth_wei": "1820380930501993449178",
+      "shocked_legacy_staked_eth_wei": "2248185203142066162883",
+      "shocked_rpl_to_reth_backing_bps": 117,
+      "shocked_rpl_to_reth_backing_pct": "1.17",
+      "min_legacy_threshold_pct": "15.00",
+      "cohorts": [
+        {
+          "starting_collateral_pct": 10,
+          "shocked_collateral_bps": 750,
+          "shocked_collateral_pct": "7.50",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 15,
+          "shocked_collateral_bps": 1125,
+          "shocked_collateral_pct": "11.25",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 20,
+          "shocked_collateral_bps": 1500,
+          "shocked_collateral_pct": "15.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "25.00"
+        },
+        {
+          "starting_collateral_pct": 30,
+          "shocked_collateral_bps": 2250,
+          "shocked_collateral_pct": "22.50",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "50.00"
+        },
+        {
+          "starting_collateral_pct": 50,
+          "shocked_collateral_bps": 3750,
+          "shocked_collateral_pct": "37.50",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "70.00"
+        },
+        {
+          "starting_collateral_pct": 100,
+          "shocked_collateral_bps": 7500,
+          "shocked_collateral_pct": "75.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "85.00"
+        },
+        {
+          "starting_collateral_pct": 150,
+          "shocked_collateral_bps": 11250,
+          "shocked_collateral_pct": "112.50",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "90.00"
+        }
+      ]
+    },
+    {
+      "drop_pct": "40.00",
+      "drop_bps": 4000,
+      "shocked_rpl_price_wei": "391604205451959",
+      "shocked_rpl_price_eth": "0.00039160",
+      "shocked_total_staked_eth_wei": "3254852906915252676602",
+      "shocked_total_staked_eth": "3254.85",
+      "shocked_megapool_staked_eth_wei": "1456304744401596990633",
+      "shocked_legacy_staked_eth_wei": "1798548162513655685968",
+      "shocked_rpl_to_reth_backing_bps": 94,
+      "shocked_rpl_to_reth_backing_pct": "0.94",
+      "min_legacy_threshold_pct": "15.00",
+      "cohorts": [
+        {
+          "starting_collateral_pct": 10,
+          "shocked_collateral_bps": 600,
+          "shocked_collateral_pct": "6.00",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 15,
+          "shocked_collateral_bps": 900,
+          "shocked_collateral_pct": "9.00",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 20,
+          "shocked_collateral_bps": 1200,
+          "shocked_collateral_pct": "12.00",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "25.00"
+        },
+        {
+          "starting_collateral_pct": 30,
+          "shocked_collateral_bps": 1800,
+          "shocked_collateral_pct": "18.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "50.00"
+        },
+        {
+          "starting_collateral_pct": 50,
+          "shocked_collateral_bps": 3000,
+          "shocked_collateral_pct": "30.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "70.00"
+        },
+        {
+          "starting_collateral_pct": 100,
+          "shocked_collateral_bps": 6000,
+          "shocked_collateral_pct": "60.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "85.00"
+        },
+        {
+          "starting_collateral_pct": 150,
+          "shocked_collateral_bps": 9000,
+          "shocked_collateral_pct": "90.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "90.00"
+        }
+      ]
+    },
+    {
+      "drop_pct": "50.00",
+      "drop_bps": 5000,
+      "shocked_rpl_price_wei": "326336837876632",
+      "shocked_rpl_price_eth": "0.00032633",
+      "shocked_total_staked_eth_wei": "2712377422429373074707",
+      "shocked_total_staked_eth": "2712.37",
+      "shocked_megapool_staked_eth_wei": "1213587287001328966118",
+      "shocked_legacy_staked_eth_wei": "1498790135428044108589",
+      "shocked_rpl_to_reth_backing_bps": 78,
+      "shocked_rpl_to_reth_backing_pct": "0.78",
+      "min_legacy_threshold_pct": "15.00",
+      "cohorts": [
+        {
+          "starting_collateral_pct": 10,
+          "shocked_collateral_bps": 500,
+          "shocked_collateral_pct": "5.00",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 15,
+          "shocked_collateral_bps": 750,
+          "shocked_collateral_pct": "7.50",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "0.00"
+        },
+        {
+          "starting_collateral_pct": 20,
+          "shocked_collateral_bps": 1000,
+          "shocked_collateral_pct": "10.00",
+          "above_min_legacy_threshold": false,
+          "breakeven_drop_pct": "25.00"
+        },
+        {
+          "starting_collateral_pct": 30,
+          "shocked_collateral_bps": 1500,
+          "shocked_collateral_pct": "15.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "50.00"
+        },
+        {
+          "starting_collateral_pct": 50,
+          "shocked_collateral_bps": 2500,
+          "shocked_collateral_pct": "25.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "70.00"
+        },
+        {
+          "starting_collateral_pct": 100,
+          "shocked_collateral_bps": 5000,
+          "shocked_collateral_pct": "50.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "85.00"
+        },
+        {
+          "starting_collateral_pct": 150,
+          "shocked_collateral_bps": 7500,
+          "shocked_collateral_pct": "75.00",
+          "above_min_legacy_threshold": true,
+          "breakeven_drop_pct": "90.00"
+        }
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "id": "queue_waiting_for_user_eth",
+      "severity": "info",
+      "title": "Validator queue waiting for user ETH",
+      "detail": "701 validators queued (236 express, 465 standard); user ETH balance is -2787.6636 ETH.",
+      "value": "-2787.6636 ETH",
+      "threshold": "0 ETH"
+    },
+    {
+      "id": "queue_head_stalled",
+      "severity": "warning",
+      "title": "Queue head waiting > 6h for assignment",
+      "detail": "Head of deposit queue last moved at block 26665140 (48140 blocks ago) and assignmentPossible is false.",
+      "value": "48140 blocks",
+      "threshold": "1800 blocks"
+    },
+    {
+      "id": "low_reth_burn_buffer",
+      "severity": "warning",
+      "title": "Direct rETH burn buffer depleted",
+      "detail": "On-chain rETH burn collateral is 0.000000 ETH (0.00% of implied backing); burns rely on secondary DEX liquidity or new deposits.",
+      "value": "0.00%",
+      "threshold": "0.50%"
+    }
+  ],
+  "rpc_sources": [
+    "https://ethereum-rpc.publicnode.com",
+    "https://eth.drpc.org"
+  ]
+}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Dual-RPC Ethereum Mainnet monitor for Rocket Pool rETH backing, deposit pool capacity, Saturn 1 megapool & legacy RPL staking, validator queues, and RPL price-drop stress scenarios.">
+  <title>rp-health-watch | Rocket Pool Mainnet Health & Risk Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b83a08'/%3E%3Cpath d='M16 5l7 12-7 10-7-10L16 5z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor" opacity="0.14"/>
+          <path d="M16 6l6.5 11.5-6.5 8.5-6.5-8.5L16 6z" fill="currentColor"/>
+          <circle cx="16" cy="16.5" r="2.6" fill="var(--surface-canvas)"/>
+        </svg>
+        <div>
+          <p class="brand-name">rp-health-watch</p>
+          <p class="brand-sub">Ethereum Mainnet &middot; Saturn 1 &amp; Legacy</p>
+        </div>
+      </div>
+
+      <nav aria-label="Dashboard sections" class="top-nav">
+        <a href="#overview">Overview</a>
+        <a href="#stress-test">RPL Stress</a>
+        <a href="#queues">Queues</a>
+        <a href="#registry">Registry</a>
+        <a href="#history">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="hero" aria-labelledby="main-heading">
+      <div class="hero-copy">
+        <h1 id="main-heading" tabindex="-1">Rocket Pool Protocol Health</h1>
+        <p class="hero-lead">
+          Dual-RPC pinned telemetry resolved dynamically from <code>RocketStorage</code>. Exact Wei integer math, truncated ratio formatting, and open CC0 feeds updated hourly.
+        </p>
+      </div>
+      <div class="status-strip" role="status" aria-live="polite" id="status-strip">
+        <div class="status-item">
+          <span class="status-label">RPC Consensus</span>
+          <strong id="rpc-badge" class="badge badge-neutral">Loading&hellip;</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Pinned Block</span>
+          <strong id="pinned-block" class="mono">&mdash;</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Block Time (UTC)</span>
+          <strong id="as-of-utc" class="mono">&mdash;</strong>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-banner" class="alert-card alert-critical" role="alert" hidden></div>
+
+    <section id="alerts-section" aria-labelledby="alerts-heading">
+      <h2 id="alerts-heading">Active Operational Alerts</h2>
+      <ul id="alerts-list" class="alerts-grid">
+        <li class="alert-card alert-neutral">Loading live alert checks&hellip;</li>
+      </ul>
+    </section>
+
+    <section id="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Core Protocol Snapshot</h2>
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <h3>rETH Exchange Rate</h3>
+          <p class="kpi-value mono" id="kpi-reth-rate">&mdash;</p>
+          <p class="kpi-meta" id="kpi-reth-supply">Supply: &mdash;</p>
+          <footer><span class="chip">Burn buffer: <span id="kpi-burn-buffer" class="mono">&mdash;</span></span></footer>
+        </article>
+
+        <article class="card kpi-card">
+          <h3>Implied rETH Backing</h3>
+          <p class="kpi-value mono" id="kpi-reth-backing">&mdash;</p>
+          <p class="kpi-meta" id="kpi-oracle-util">Oracle ETH util: &mdash;</p>
+          <footer><span class="chip">Balances lag: <span id="kpi-bal-lag" class="mono">&mdash;</span></span></footer>
+        </article>
+
+        <article class="card kpi-card">
+          <h3>Deposit Pool Vault</h3>
+          <p class="kpi-value mono" id="kpi-dp-balance">&mdash;</p>
+          <p class="kpi-meta" id="kpi-dp-split">Node: &mdash; / User: &mdash;</p>
+          <footer>
+            <label for="prog-dp" class="visually-hidden">Deposit pool utilization</label>
+            <progress id="prog-dp" max="10000" value="0"></progress>
+            <span class="progress-caption" id="kpi-dp-util">Cap util: &mdash;</span>
+          </footer>
+        </article>
+
+        <article class="card kpi-card">
+          <h3>RPL Staked (Saturn 1)</h3>
+          <p class="kpi-value mono" id="kpi-rpl-staked">&mdash;</p>
+          <p class="kpi-meta" id="kpi-rpl-price">RPL/ETH: &mdash;</p>
+          <footer>
+            <label for="prog-rpl-supply" class="visually-hidden">RPL staked percentage of total supply</label>
+            <progress id="prog-rpl-supply" max="10000" value="0"></progress>
+            <span class="progress-caption" id="kpi-rpl-supply-pct">of supply: &mdash;</span>
+          </footer>
+        </article>
+
+        <article class="card kpi-card">
+          <h3>RPL / rETH Backing</h3>
+          <p class="kpi-value mono" id="kpi-rpl-backing">&mdash;</p>
+          <p class="kpi-meta" id="kpi-rpl-eth-val">ETH value: &mdash;</p>
+          <footer><span class="chip">Min legacy req: <span id="kpi-min-legacy" class="mono">&mdash;</span></span></footer>
+        </article>
+
+        <article class="card kpi-card">
+          <h3>Validator Queue</h3>
+          <p class="kpi-value mono" id="kpi-queue-total">&mdash;</p>
+          <p class="kpi-meta" id="kpi-queue-split">Express: &mdash; / Std: &mdash;</p>
+          <footer><span class="chip">Head age: <span id="kpi-head-age" class="mono">&mdash;</span></span></footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="split-grid" aria-label="Staking breakdown and queue health">
+      <article class="card panel" aria-labelledby="rpl-split-heading">
+        <header>
+          <h2 id="rpl-split-heading">RPL Stake Composition (Saturn 1)</h2>
+          <p class="panel-sub">On-chain split between Megapool staked RPL and Legacy minipool staked RPL.</p>
+        </header>
+        <div class="bar-stack-wrap">
+          <div class="meter-row">
+            <div class="meter-label-row">
+              <span>Megapool Staked RPL</span>
+              <strong class="mono" id="mega-rpl-val">&mdash;</strong>
+            </div>
+            <label for="prog-mega-share" class="visually-hidden">Megapool share of total staked RPL</label>
+            <progress id="prog-mega-share" max="10000" value="0"></progress>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label-row">
+              <span>Legacy Minipool Staked RPL</span>
+              <strong class="mono" id="legacy-rpl-val">&mdash;</strong>
+            </div>
+            <label for="prog-legacy-share" class="visually-hidden">Legacy minipool share of total staked RPL</label>
+            <progress id="prog-legacy-share" class="progress-alt" max="10000" value="0"></progress>
+          </div>
+          <dl class="stat-list">
+            <div><dt>Prices Oracle Lag</dt><dd class="mono" id="stat-prices-lag">&mdash;</dd></div>
+            <div><dt>Reward Interval Index</dt><dd class="mono" id="stat-reward-idx">&mdash;</dd></div>
+            <div><dt>Pending RPL Rewards</dt><dd class="mono" id="stat-pending-rpl">&mdash;</dd></div>
+            <div><dt>Smoothing Pool ETH</dt><dd class="mono" id="stat-smoothing-eth">&mdash;</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card panel" id="queues" aria-labelledby="queues-heading">
+        <header>
+          <h2 id="queues-heading">Validators, Minipools &amp; Queue Head</h2>
+          <p class="panel-sub">Live counts across Saturn 1 megapools and legacy minipools.</p>
+        </header>
+        <dl class="stat-list">
+          <div><dt>Registered Node Operators</dt><dd class="mono" id="stat-nodes">&mdash;</dd></div>
+          <div><dt>Megapool Validators</dt><dd class="mono" id="stat-mega-vals">&mdash;</dd></div>
+          <div><dt>Active Legacy Minipools</dt><dd class="mono" id="stat-mp-active">&mdash;</dd></div>
+          <div><dt>Staking Legacy Minipools</dt><dd class="mono" id="stat-mp-staking">&mdash;</dd></div>
+          <div><dt>Finalised Legacy Minipools</dt><dd class="mono" id="stat-mp-finalised">&mdash;</dd></div>
+          <div><dt>Deposit Pool Excess ETH</dt><dd class="mono" id="stat-dp-excess">&mdash;</dd></div>
+          <div><dt>User ETH Deficit</dt><dd class="mono" id="stat-user-deficit">&mdash;</dd></div>
+          <div><dt>Queue Head Assignable</dt><dd class="mono" id="stat-head-assign">&mdash;</dd></div>
+          <div><dt>Base Bond Options (ETH)</dt><dd class="mono" id="stat-base-bonds">&mdash;</dd></div>
+          <div><dt>Deposits / Assign Enabled</dt><dd class="mono" id="stat-flags">&mdash;</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="stress-test" aria-labelledby="stress-heading" class="card panel">
+      <header>
+        <h2 id="stress-heading">RPL Price-Drop Stress Simulator</h2>
+        <p class="panel-sub">Computed client-side in exact BigInt integer math matching the Python CLI. Evaluates legacy minipool collateral cohorts against the live DAO <code>getMinimumLegacyRPLStake()</code> threshold.</p>
+      </header>
+
+      <div class="slider-control">
+        <label for="drop-slider">Simulated RPL/ETH price drop: <strong id="drop-slider-label" class="mono">-25%</strong></label>
+        <input id="drop-slider" type="range" min="0" max="80" step="5" value="25">
+        <div class="sim-summary">
+          <div><span class="status-label">Shocked RPL/ETH</span><strong class="mono" id="sim-price">&mdash;</strong></div>
+          <div><span class="status-label">Shocked Staked Value</span><strong class="mono" id="sim-eth-val">&mdash;</strong></div>
+          <div><span class="status-label">Shocked RPL / rETH</span><strong class="mono" id="sim-backing">&mdash;</strong></div>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="stress-table-caption" class="table-wrapper">
+        <table id="stress-table">
+          <caption id="stress-table-caption">Legacy collateral cohort survival under simulated RPL/ETH drop</caption>
+          <thead>
+            <tr>
+              <th scope="col">Starting Cohort</th>
+              <th scope="col">Shocked Collateral</th>
+              <th scope="col">Breakeven Drop</th>
+              <th scope="col">Status vs Min Legacy</th>
+            </tr>
+          </thead>
+          <tbody id="stress-tbody">
+            <tr><td colspan="4">Loading live feed&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split-grid" aria-label="Feeds and CLI usage">
+      <article class="card panel">
+        <h2>Public Feeds &amp; Prometheus</h2>
+        <ul class="link-list">
+          <li><a href="./feed.json">feed.json</a> <span>Latest pinned dual-RPC snapshot (CC0)</span></li>
+          <li><a href="./readings.json">readings.json</a> <span>Hourly historical snapshots array (CC0)</span></li>
+          <li><a href="./readings.csv">readings.csv</a> <span>Hourly historical CSV dataset (CC0)</span></li>
+          <li><a href="./metrics.prom">metrics.prom</a> <span>Prometheus 0.0.4 scrape output</span></li>
+        </ul>
+      </article>
+
+      <article class="card panel">
+        <h2>CLI Quick Commands</h2>
+        <pre class="cli-block"><code>python3 -m rp_health_watch.cli snapshot --dry-run
+python3 -m rp_health_watch.cli simulate-rpl-drop --drop-pct 10,25,40
+python3 -m rp_health_watch.cli node &lt;NODE_ADDRESS&gt; --simulate-drop 10,25,40
+python3 -m rp_health_watch.cli prom --serve --port 9108</code></pre>
+      </article>
+    </section>
+
+    <section id="registry" aria-labelledby="registry-heading" class="card panel">
+      <header>
+        <h2 id="registry-heading">Dynamic RocketStorage Contract Registry</h2>
+        <p class="panel-sub">Resolved at the pinned block from <code>0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46</code> via <code>getAddress(keccak256("contract.address", name))</code>.</p>
+      </header>
+      <div tabindex="0" role="region" aria-labelledby="registry-caption" class="table-wrapper">
+        <table id="registry-table">
+          <caption id="registry-caption">Active Ethereum Mainnet Rocket Pool contracts resolved from RocketStorage</caption>
+          <thead>
+            <tr>
+              <th scope="col">Contract Name</th>
+              <th scope="col">Resolved Address</th>
+            </tr>
+          </thead>
+          <tbody id="registry-tbody">
+            <tr><td colspan="2">Loading registry&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="history" aria-labelledby="history-heading" class="card panel">
+      <header>
+        <h2 id="history-heading">Recent Hourly Snapshots</h2>
+        <p class="panel-sub">Last readings recorded by GitHub Actions (full dataset in <code>readings.json</code> / <code>readings.csv</code>).</p>
+      </header>
+      <figure id="history-figure" class="chart-figure" hidden>
+        <svg id="history-chart" role="img" aria-label="Recent rETH exchange rate and validator queue trend" viewBox="0 0 640 160"></svg>
+        <figcaption id="history-figcaption">Recent pinned snapshots from Ethereum Mainnet.</figcaption>
+      </figure>
+      <div tabindex="0" role="region" aria-labelledby="history-caption" class="table-wrapper">
+        <table id="history-table">
+          <caption id="history-caption">Recent Rocket Pool Mainnet readings</caption>
+          <thead>
+            <tr>
+              <th scope="col">Block</th>
+              <th scope="col">Time (UTC)</th>
+              <th scope="col">RPC</th>
+              <th scope="col">rETH Rate</th>
+              <th scope="col">User ETH</th>
+              <th scope="col">Queue</th>
+              <th scope="col">RPL/ETH</th>
+              <th scope="col">RPL Staked</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="8">Loading history&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <code>rp-health-watch</code> &middot; MIT code / CC0-1.0 public datasets &middot;
+      <a href="https://github.com/baijl9924/rp-health-watch">Source on GitHub</a> &middot;
+      Built for Rocket Pool node operators, rETH holders, and GMC Round 44.
+    </p>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
