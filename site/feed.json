@@ -6,13 +6,13 @@
   "network": "ethereum-mainnet",
   "chain_id": 1,
   "rocket_storage": "0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
-  "block_number": 26713280,
-  "block_timestamp_unix": 1798273067,
-  "as_of_utc": "2026-12-26T08:17:47Z",
-  "collected_at_utc": "2026-12-26T08:18:29Z",
+  "block_number": 26713306,
+  "block_timestamp_unix": 1798273379,
+  "as_of_utc": "2026-12-26T08:22:59Z",
+  "collected_at_utc": "2026-12-26T08:23:38Z",
   "rpc_heads": {
-    "rpc_a": 26713282,
-    "rpc_b": 26713282
+    "rpc_a": 26713308,
+    "rpc_b": 26713308
   },
   "rpc_agreement": "agreed",
   "rpc_divergence": false,
@@ -42,10 +42,10 @@
     "reth": {
       "exchange_rate_wei": "1178558141180771321",
       "exchange_rate": "1.178558",
-      "total_supply_wei": "293032832285597666899289",
-      "total_supply": "293032.8322",
-      "implied_eth_backing_wei": "345356230123450699563402",
-      "implied_eth_backing_eth": "345356.2301",
+      "total_supply_wei": "293032771707151852193270",
+      "total_supply": "293032.7717",
+      "implied_eth_backing_wei": "345356158728230204563400",
+      "implied_eth_backing_eth": "345356.1587",
       "total_collateral_wei": "1",
       "total_collateral_eth": "0.000000",
       "contract_collateral_rate_wei": "0",
@@ -57,7 +57,7 @@
       "oracle_staking_eth": "342677.3263",
       "oracle_reth_supply_wei": "293035725428605073338652",
       "oracle_implied_exchange_rate_wei": "1178558141180771321",
-      "oracle_supply_delta_wei": "-2893143007406439363",
+      "oracle_supply_delta_wei": "-2953721453221145382",
       "oracle_eth_utilization_wei": "992233274547517765",
       "oracle_eth_utilization_pct": "99.22"
     },
@@ -139,7 +139,7 @@
       "queue_top_receiver": "0xC97c835F6d89441BC9B4b59A1560fB099be02cff",
       "queue_top_assignment_possible": false,
       "queue_top_head_moved_block": 26665140,
-      "queue_head_age_blocks": 48140,
+      "queue_head_age_blocks": 48166,
       "reduced_bond_wei": "4000000000000000000",
       "reduced_bond_eth": "4.00",
       "base_bond_array_eth": [
@@ -151,17 +151,17 @@
     },
     "oracles_and_rewards": {
       "prices_block": 26712594,
-      "prices_lag_blocks": 686,
+      "prices_lag_blocks": 712,
       "balances_block": 26712594,
       "balances_timestamp": 1798266815,
-      "balances_lag_blocks": 686,
+      "balances_lag_blocks": 712,
       "reward_index": 57,
       "pending_rpl_rewards_wei": "30939169526690412771348",
       "pending_rpl_rewards": "30939.16",
-      "pending_eth_rewards_wei": "5075952960278668793",
-      "pending_eth_rewards": "5.0759",
-      "smoothing_pool_balance_wei": "5075952960278668793",
-      "smoothing_pool_balance_eth": "5.0759"
+      "pending_eth_rewards_wei": "5081298609846772535",
+      "pending_eth_rewards": "5.0812",
+      "smoothing_pool_balance_wei": "5081298609846772535",
+      "smoothing_pool_balance_eth": "5.0812"
     }
   },
   "rpl_drop_simulation": [
@@ -435,8 +435,8 @@
       "id": "queue_head_stalled",
       "severity": "warning",
       "title": "Queue head waiting > 6h for assignment",
-      "detail": "Head of deposit queue last moved at block 26665140 (48140 blocks ago) and assignmentPossible is false.",
-      "value": "48140 blocks",
+      "detail": "Head of deposit queue last moved at block 26665140 (48166 blocks ago) and assignmentPossible is false.",
+      "value": "48166 blocks",
       "threshold": "1800 blocks"
     },
     {
