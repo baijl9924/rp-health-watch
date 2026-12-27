@@ -3,10 +3,10 @@
 rocketpool_rpc_agreement_status 1
 # HELP rocketpool_pinned_block_number Pinned Ethereum Mainnet block height.
 # TYPE rocketpool_pinned_block_number gauge
-rocketpool_pinned_block_number 26719597
+rocketpool_pinned_block_number 26721829
 # HELP rocketpool_pinned_block_timestamp_seconds Pinned block timestamp (Unix seconds).
 # TYPE rocketpool_pinned_block_timestamp_seconds gauge
-rocketpool_pinned_block_timestamp_seconds 1798349459
+rocketpool_pinned_block_timestamp_seconds 1798376483
 # HELP rocketpool_rpc_divergence 1 if the two RPC endpoints disagreed on pinned-block state, 0 otherwise.
 # TYPE rocketpool_rpc_divergence gauge
 rocketpool_rpc_divergence 0
@@ -17,28 +17,28 @@ rocketpool_active_alerts{severity="info"} 1
 rocketpool_active_alerts{severity="warning"} 2
 # HELP rocketpool_reth_exchange_rate_eth ETH backing per 1 rETH.
 # TYPE rocketpool_reth_exchange_rate_eth gauge
-rocketpool_reth_exchange_rate_eth 1.178558141180771321
+rocketpool_reth_exchange_rate_eth 1.178627113708307255
 # HELP rocketpool_reth_total_supply Total on-chain rETH supply.
 # TYPE rocketpool_reth_total_supply gauge
-rocketpool_reth_total_supply 291044.449629419872244319
+rocketpool_reth_total_supply 290900.804698355573119758
 # HELP rocketpool_reth_implied_eth_backing_eth Implied ETH backing (totalSupply * exchangeRate).
 # TYPE rocketpool_reth_implied_eth_backing_eth gauge
-rocketpool_reth_implied_eth_backing_eth 343012.80555622971316995
+rocketpool_reth_implied_eth_backing_eth 342863.575817046815446784
 # HELP rocketpool_reth_total_collateral_eth Direct ETH burn buffer available for rETH.
 # TYPE rocketpool_reth_total_collateral_eth gauge
-rocketpool_reth_total_collateral_eth 0.00000101368581727
+rocketpool_reth_total_collateral_eth 0.000000000000000001
 # HELP rocketpool_reth_burn_buffer_bps Direct rETH burn buffer in basis points of implied backing.
 # TYPE rocketpool_reth_burn_buffer_bps gauge
 rocketpool_reth_burn_buffer_bps 0
 # HELP rocketpool_oracle_total_eth Oracle-reported total ETH balance.
 # TYPE rocketpool_oracle_total_eth gauge
-rocketpool_oracle_total_eth 345359.639860695678825861
+rocketpool_oracle_total_eth 343032.570088583327793137
 # HELP rocketpool_oracle_staking_eth Oracle-reported staking ETH balance.
 # TYPE rocketpool_oracle_staking_eth gauge
-rocketpool_oracle_staking_eth 342677.326355529515674884
+rocketpool_oracle_staking_eth 342344.374582891893655166
 # HELP rocketpool_oracle_eth_utilization_ratio Oracle-reported ETH utilization ratio (0 to 1).
 # TYPE rocketpool_oracle_eth_utilization_ratio gauge
-rocketpool_oracle_eth_utilization_ratio 0.992233274547517765
+rocketpool_oracle_eth_utilization_ratio 0.997993789611541209
 # HELP rocketpool_deposit_pool_balance_eth Total ETH balance held in RocketDepositPool vault.
 # TYPE rocketpool_deposit_pool_balance_eth gauge
 rocketpool_deposit_pool_balance_eth 16.336320333442741935
@@ -68,25 +68,25 @@ rocketpool_deposit_enabled 1
 rocketpool_assign_deposits_enabled 1
 # HELP rocketpool_rpl_price_eth Oracle RPL/ETH ratio.
 # TYPE rocketpool_rpl_price_eth gauge
-rocketpool_rpl_price_eth 0.000652673675753265
+rocketpool_rpl_price_eth 0.000640070450019979
 # HELP rocketpool_rpl_total_supply Total RPL supply.
 # TYPE rocketpool_rpl_total_supply gauge
 rocketpool_rpl_total_supply 23133268.21991349743815291
 # HELP rocketpool_rpl_total_staked Total staked RPL across megapools and legacy minipools.
 # TYPE rocketpool_rpl_total_staked gauge
-rocketpool_rpl_total_staked 8412077.374813228159591906
+rocketpool_rpl_total_staked 8412083.645090373200087162
 # HELP rocketpool_rpl_megapool_staked Total megapool staked RPL (Saturn 1).
 # TYPE rocketpool_rpl_megapool_staked gauge
-rocketpool_rpl_megapool_staked 3846443.164466001996991907
+rocketpool_rpl_megapool_staked 3846449.434743147037487163
 # HELP rocketpool_rpl_legacy_staked Total legacy minipool staked RPL.
 # TYPE rocketpool_rpl_legacy_staked gauge
 rocketpool_rpl_legacy_staked 4565634.210347226162599999
 # HELP rocketpool_rpl_total_staked_eth_value ETH value of total staked RPL at oracle price.
 # TYPE rocketpool_rpl_total_staked_eth_value gauge
-rocketpool_rpl_total_staked_eth_value 5490.341460940225525273
+rocketpool_rpl_total_staked_eth_value 5384.326164318700483992
 # HELP rocketpool_rpl_to_reth_backing_bps Total staked RPL ETH value vs implied rETH backing (bps).
 # TYPE rocketpool_rpl_to_reth_backing_bps gauge
-rocketpool_rpl_to_reth_backing_bps 160
+rocketpool_rpl_to_reth_backing_bps 157
 # HELP rocketpool_min_legacy_rpl_stake_bps DAO minimum legacy RPL stake ratio (bps).
 # TYPE rocketpool_min_legacy_rpl_stake_bps gauge
 rocketpool_min_legacy_rpl_stake_bps 1500
@@ -98,13 +98,13 @@ rocketpool_node_count 4177
 rocketpool_minipool_total_count 42315
 # HELP rocketpool_minipool_active_count Active (non-finalised) legacy minipools.
 # TYPE rocketpool_minipool_active_count gauge
-rocketpool_minipool_active_count 10696
+rocketpool_minipool_active_count 10689
 # HELP rocketpool_minipool_staking_count Staking legacy minipools.
 # TYPE rocketpool_minipool_staking_count gauge
-rocketpool_minipool_staking_count 10686
+rocketpool_minipool_staking_count 10679
 # HELP rocketpool_minipool_finalised_count Finalised legacy minipools.
 # TYPE rocketpool_minipool_finalised_count gauge
-rocketpool_minipool_finalised_count 31619
+rocketpool_minipool_finalised_count 31626
 # HELP rocketpool_megapool_validator_count Total Saturn 1 megapool validators.
 # TYPE rocketpool_megapool_validator_count gauge
 rocketpool_megapool_validator_count 5755
@@ -125,22 +125,22 @@ rocketpool_queue_minipool_length 0
 rocketpool_queue_top_assignment_possible 0
 # HELP rocketpool_queue_head_age_blocks Blocks since queue head moved.
 # TYPE rocketpool_queue_head_age_blocks gauge
-rocketpool_queue_head_age_blocks 54457
+rocketpool_queue_head_age_blocks 56689
 # HELP rocketpool_oracle_prices_lag_blocks Blocks since last RPL price oracle update.
 # TYPE rocketpool_oracle_prices_lag_blocks gauge
-rocketpool_oracle_prices_lag_blocks 7003
+rocketpool_oracle_prices_lag_blocks 2090
 # HELP rocketpool_oracle_balances_lag_blocks Blocks since last network balances oracle update.
 # TYPE rocketpool_oracle_balances_lag_blocks gauge
-rocketpool_oracle_balances_lag_blocks 7003
+rocketpool_oracle_balances_lag_blocks 2090
 # HELP rocketpool_reward_index Current Rocket Pool rewards interval index.
 # TYPE rocketpool_reward_index gauge
 rocketpool_reward_index 57
 # HELP rocketpool_pending_rpl_rewards Pending RPL rewards in RocketRewardsPool.
 # TYPE rocketpool_pending_rpl_rewards gauge
-rocketpool_pending_rpl_rewards 30939.169526690412771348
+rocketpool_pending_rpl_rewards 34035.361717471765980037
 # HELP rocketpool_pending_eth_rewards_eth Pending ETH rewards in RocketRewardsPool.
 # TYPE rocketpool_pending_eth_rewards_eth gauge
-rocketpool_pending_eth_rewards_eth 5.426656411518315937
+rocketpool_pending_eth_rewards_eth 5.500373322253600792
 # HELP rocketpool_smoothing_pool_balance_eth Current ETH balance held in RocketSmoothingPool.
 # TYPE rocketpool_smoothing_pool_balance_eth gauge
-rocketpool_smoothing_pool_balance_eth 5.426656411518315937
+rocketpool_smoothing_pool_balance_eth 5.500373322253600792
